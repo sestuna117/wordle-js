@@ -63,6 +63,7 @@ const initializeGame = () => {
   initializeBoard();
   // add event listener to inputs
   charInput();
+  console.log("Answer:", originalWord);
 };
 
 const clearBoard = () => {
@@ -202,4 +203,3 @@ function charInput() {
 
 initializeGame();
 resetButton.addEventListener("click", resetGame);
-console.log("Answer:", originalWord);
