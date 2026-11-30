@@ -2,6 +2,7 @@ import data from "../data/words.json" with { type: "json" };
 
 const enterKey = document.getElementById("enter-key");
 const gameBoard = document.getElementById("game-board");
+const resetButton = document.getElementById("reset-button");
 
 const MAX_GUESSES = 6;
 const LETTER_COUNT = 5;
@@ -38,6 +39,7 @@ const generateWord = () => {
 const initializeBoard = () => {
   for (let i = 0; i < MAX_GUESSES; i++) {
     let row = document.createElement("div");
+    row.className = "letter-row"
     for (let j = 0; j < LETTER_COUNT; j++) {
       let column = document.createElement("input");
       column.id = `${i}-${j}`;
@@ -55,10 +57,17 @@ const initializeBoard = () => {
 const initializeGame = () => {
   // generate a word
   generateWord();
-  // seperate word into map of letters which index and counts
   // initialize the guessing matrix
   initializeBoard();
+  // add event listener to inputs
+  charInput();
 };
+
+const resetGame = () => {
+  currentGuessRow = 0;
+  gameBoard.replaceChildren();
+  initializeGame();
+}
 
 const generateCurrentIndexRegex = () => {
   return new RegExp(`${currentGuessRow}-`, "gi");
@@ -166,5 +175,5 @@ function charInput() {
 }
 
 initializeGame();
-charInput();
+resetButton.addEventListener("click", resetGame);
 console.log("Answer:", originalWord);
