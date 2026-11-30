@@ -39,7 +39,8 @@ const generateWord = () => {
 const initializeBoard = () => {
   for (let i = 0; i < MAX_GUESSES; i++) {
     let row = document.createElement("div");
-    row.className = "letter-row"
+    row.style.animationDelay = `${(i + 1) * 100}ms`;
+    row.className = "letter-row fade-in"
     for (let j = 0; j < LETTER_COUNT; j++) {
       let column = document.createElement("input");
       column.id = `${i}-${j}`;
@@ -64,8 +65,24 @@ const initializeGame = () => {
   charInput();
 };
 
-const resetGame = () => {
+const clearBoard = () => {
+  return new Promise((resolve) => {
+    const rows = document.querySelectorAll("#game-board > *");
+    if (rows.length === 0) return resolve();
+
+    let lastRow = rows[0];
+    lastRow.addEventListener("animationend", resolve, { once: true });
+
+    for (let i = rows.length - 1; i >= 0; i--) {
+      rows[i].style.animationDelay = `${(rows.length - i) * 100}ms`;
+      rows[i].className = "letter-row fade-out";
+    }
+  });
+};
+
+const resetGame = async () => {
   currentGuessRow = 0;
+  await clearBoard();
   gameBoard.replaceChildren();
   initializeGame();
 }

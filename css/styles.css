@@ -47,6 +47,14 @@ input {
   animation: flip 0.5s ease forwards;
 }
 
+.fade-in {
+  animation: fade-in 0.5s ease-in-out both;
+}
+
+.fade-out {
+  animation: fade-out 0.5s ease-in-out both;
+}
+
 @keyframes flip {
   0% {
     transform: rotateX(0deg);
@@ -71,5 +79,35 @@ input {
     background-color: var(--bg-color);
     border-color: var(--bg-color);
     color: white;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  80% {
+    opacity: 0.5;
+    transform: translateX(5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  20% {
+    opacity: 0.5;
+    transform: translateX(-5px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px);
   }
 }
