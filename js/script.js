@@ -100,7 +100,7 @@ function getLetterByIndex(charMap, index) {
   return undefined;
 }
 
-const checkGuess = () => {
+const checkGuess = async () => {
   let inputs = document.querySelectorAll("#game-board > * > [id]");
   let regex = generateCurrentIndexRegex();
   const currentGuessInputs = [...inputs].filter((input) =>
@@ -146,6 +146,14 @@ const checkGuess = () => {
       }
     }
   }
+
+  // wait for the last tile animation to finish before alerting player
+  const lastTile = currentGuessInputs[currentGuessInputs.length - 1];
+  await new Promise((resolve) =>
+    lastTile.addEventListener("animationend", resolve, { once: true })
+  );
+  // Small delay so the final frame renders before blocking UI
+  await new Promise((resolve) => setTimeout(resolve, 100));
 
   if (currentGuessStr === originalWord) {
     alert("you guessed the word!");
