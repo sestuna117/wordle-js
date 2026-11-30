@@ -33,19 +33,43 @@ input {
 }
 
 .letter--correct {
-  color:white;
-  background-color: #538d4e;
-  border-color: #538d4e;
+  --bg-color: #538d4e;
+  animation: flip 0.5s ease forwards;
 }
 
 .letter--incorrect {
-  color:white;
-  background-color:  #818384;;
-  border-color:  #818384;;
+  --bg-color: #818384;
+  animation: flip 0.5s ease forwards;
 }
 
 .letter--contains {
-  color:white;
-  background-color: #c9b458;
-  border-color: #c9b458;
+  --bg-color: #c9b458;
+  animation: flip 0.5s ease forwards;
+}
+
+@keyframes flip {
+  0% {
+    transform: rotateX(0deg);
+    background-color: white;
+    border-color: gray;
+    color: black;
+  }
+  45% {
+    transform: rotateX(90deg);
+    background-color: white;
+    border-color: gray;
+    color: black;
+  }
+  55% {
+    transform: rotateX(90deg);
+    background-color: var(--bg-color);
+    border-color: var(--bg-color);
+    color: white;
+  }
+  100% {
+    transform: rotateX(0deg);
+    background-color: var(--bg-color);
+    border-color: var(--bg-color);
+    color: white;
+  }
 }

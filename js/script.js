@@ -45,6 +45,7 @@ const initializeBoard = () => {
       column.id = `${i}-${j}`;
       column.maxLength = 1;
       column.type = "text";
+      column.style.animationDelay = `${(j + 1) * 200}ms`;
       if (i !== 0) {
         column.disabled = true;
       }
