@@ -9,6 +9,9 @@ body {
 header {
   font-size: 3rem;
   font-weight: 700;
+  text-align: center;
+  border-bottom: 1px solid #818384;
+  margin-bottom: 20px;
 }
 
 #game-board {
@@ -24,12 +27,34 @@ header {
 input {
   text-transform: uppercase;
   text-align: center;
-  border: 2px solid gray;
+  border: 2px solid #818384;
   margin: 2px;
   font-size: 2.4rem;
   font-weight: 600;
   height: 3rem;
   width: 3rem;
+}
+
+#reset-button {
+  margin-top: 15px;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 10px;
+  border-radius: 60px;
+  color: #818384;
+  border: 2px solid #818384;
+  background-color: transparent;
+  transition: color 0.25s ease, background-color 0.25s ease, transform 0.1s ease;
+}
+
+#reset-button:hover {
+  cursor: pointer;
+  color: white;
+  background-color: #818384;
+}
+
+#reset-button:active {
+  transform: translateY(3px) scale(0.98);
 }
 
 .letter--correct {
@@ -59,13 +84,13 @@ input {
   0% {
     transform: rotateX(0deg);
     background-color: white;
-    border-color: gray;
+    border-color: #818384;
     color: black;
   }
   45% {
     transform: rotateX(90deg);
     background-color: white;
-    border-color: gray;
+    border-color: #818384;
     color: black;
   }
   55% {
